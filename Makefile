@@ -1,15 +1,13 @@
-prog := termusic
-server :=termusic-server
+prog   := termusic
+server := termusic-server
+
 ifeq ($(OS),Windows_NT)
 # Windows 
-	prog := termusic.exe
+	prog   := termusic.exe
 	server := termusic-server.exe 
 endif
 default_cargo_home = $(HOME)/.local/share/cargo
-# define CARGO_HOME if not defined
-ifndef CARGO_HOME
-	CARGO_HOME=$(default_cargo_home)
-endif
+CARGO_HOME ?= $(default_cargo_home)
 # needs to be after CARGO_HOME, otherwise the default is not ever added
 install_to = $(CARGO_HOME)/bin
 
@@ -31,6 +29,12 @@ run:
 # default backend, default features
 release:
 	cargo build --release --all
+
+srv:
+	cargo build --release -p $(server) --features rusty-libopus
+
+cli:
+	cargo build --release -p $(prog)
 
 # backends + cover
 
